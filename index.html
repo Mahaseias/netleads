@@ -7,130 +7,276 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: streaming-catalogue confidence, but for B2B prospecting — quick, visual, decisive.
-   IDEA: a Netflix-style shelf where every "title" is a company you can pick, rate and unlock.
-   PICTURE: billboard hero with the top-match company + horizontal shelves of company cards.
-   COLOUR and TYPE: Venus deep night ground, Venus violet as dominant accent, coral for "liberar". Sora + Inter.
-   LAYOUT: sticky top bar, hero, shelves, detail sheet modal; stacks on phone. */
+/* VOICE: catálogo de streaming, claro e confiante, para prospecção B2B.
+   IDEA: uma prateleira estilo Netflix onde cada "título" é uma empresa para escolher, avaliar e contatar.
+   PICTURE: vitrine de cards de empresas na home; prateleiras horizontais e grade filtrada no app.
+   COLOUR and TYPE: branco + roxo Venus dominante, lilás de apoio, verde só para "liberado". Sora + Inter.
+   LAYOUT: barra fixa, páginas por hash (inicio, entrar, empresa, app), ficha em modal; empilha no celular. */
 :root{
-  --venus:#7c4dff;      /* cor principal Venus — troque aqui */
-  --venus2:#b69bff;
-  --hot:#ff5c7a;        /* destaque "liberar" */
-  --ok:#2fd18a;
-  --bg:#0a0914;--bg2:#141226;--line:#2a2645;--ink:#f3f1ff;--mute:#a9a3c9;
-  color-scheme:dark}
+  --venus:#6b2ee6;--venus-d:#3b1293;--venus-l:#f2ecff;--venus-m:#d9caff;
+  --ok:#0f9f62;--bg:#fff;--bg2:#f7f5fc;--line:#e6e1f3;--ink:#17122b;--mute:#6c6585;
+  color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--venus2);outline-offset:2px}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0}
-/* top bar */
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(4vw,16px);background:linear-gradient(#0a0914 70%,#0a091400)}
-.logo{font:800 26px/1 Sora,sans-serif;letter-spacing:-.5px;color:var(--venus);display:flex;align-items:center;gap:8px}
-.logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 8%,var(--venus2) 20%,var(--venus) 60%,#3b1f99);box-shadow:0 0 18px #7c4dff88}
-.tabs{display:flex;gap:4px;flex-wrap:wrap}
-.tabs button{background:none;border:0;padding:10px 12px;min-height:44px;border-radius:8px;color:var(--mute);font-weight:500}
-.tabs button.on{color:var(--ink);background:#ffffff10}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+:focus-visible{outline:2px solid var(--venus);outline-offset:2px}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;letter-spacing:-.3px}
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(4vw,16px);background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font:800 24px/1 Sora,sans-serif;letter-spacing:-.5px;color:var(--venus);display:flex;align-items:center;gap:8px;background:none;border:0;padding:8px 0}
+.logo i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 10%,var(--venus-m) 22%,var(--venus) 60%,var(--venus-d))}
 .sp{flex:1}
-.search{background:#ffffff0d;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:16px;width:min(260px,100%)}
-.cred{display:flex;align-items:center;gap:8px;background:#7c4dff22;border:1px solid #7c4dff55;padding:8px 12px;border-radius:999px;font-weight:600;white-space:nowrap}
-.cred b{color:var(--venus2)}
-/* hero */
-.hero{position:relative;min-height:min(62vh,520px);display:flex;align-items:flex-end;padding:40px max(4vw,16px) 48px;overflow:hidden}
-.hero .art{position:absolute;inset:0}
-.hero .art svg{width:100%;height:100%;display:block}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0914 10%,#0a0914cc 40%,#0a091400 75%),linear-gradient(0deg,#0a0914 2%,#0a091400 40%)}
-.hero .tx{position:relative;z-index:1;max-width:560px}
-.kick{display:inline-flex;gap:8px;align-items:center;color:var(--venus2);font-weight:600;font-size:14px;margin-bottom:10px}
-.hero h1{font-size:clamp(34px,5.5vw,56px);line-height:1.05;text-wrap:balance}
-.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:14px;margin:12px 0}
-.meta .m{color:var(--ok);font-weight:600}
-.hero p{margin:0 0 18px;color:#d8d4f0}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:10px 12px;min-height:44px;border-radius:8px;color:var(--mute);font-weight:500}
+.tabs button.on{color:var(--venus);background:var(--venus-l)}
+.btn{border:0;border-radius:10px;padding:11px 18px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.pri{background:var(--venus);color:#fff}.pri:hover{background:var(--venus-d)}
+.sec{background:var(--venus-l);color:var(--venus)}
+.ghost{background:none;border:1px solid var(--line)}
+.okb{background:#e3f7ee;color:var(--ok)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.pill{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.pill.free{background:var(--bg2);color:var(--mute);border:1px solid var(--line)}
+.pill.sub{background:#e3f7ee;color:var(--ok)}
+/* landing */
+.land{background:linear-gradient(180deg,var(--venus-l),#fff 70%)}
+.hero{max-width:1240px;margin:auto;padding:clamp(32px,6vw,80px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--venus)}
+.hero p{font-size:18px;color:var(--mute);margin:16px 0 24px;max-width:520px}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
-.btn{border:0;border-radius:8px;padding:12px 18px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
-.btn.pri{background:var(--ink);color:#0a0914}
-.btn.sec{background:#ffffff26}
-.btn.hot{background:var(--hot);color:#fff}
-.btn.ok{background:#2fd18a22;color:var(--ok);border:1px solid #2fd18a66}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-/* shelves */
-main{padding-bottom:40px}
-.shelf{padding:8px 0 18px}
-.shelf h2{font-size:20px;padding:0 max(4vw,16px);margin-bottom:10px;display:flex;align-items:baseline;gap:10px}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;transform:rotate(-4deg)}
+.mosaic div{border-radius:10px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 10px 30px #3b129326}
+.mosaic div:nth-child(3n+2){transform:translateY(22px)}
+.mosaic svg{width:100%;height:100%;display:block}
+.band{padding:clamp(28px,4vw,64px) max(4vw,16px)}
+.in{max-width:1240px;margin:auto}
+.band h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin-bottom:18px;text-wrap:balance}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.path{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.path.hl{background:var(--venus);color:#fff;border-color:var(--venus)}
+.path.hl .mute{color:#e6dcff}.path.hl .pri{background:#fff;color:var(--venus)}
+.price{font:800 40px/1 Sora,sans-serif}.price small{font:500 16px Inter,sans-serif}
+.path ul{margin:0;padding-left:20px}.path li{margin:4px 0}
+.mute{color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--bg2);border-radius:14px;padding:20px}
+.step svg{width:40px;height:40px;margin-bottom:8px}
+.step h3{font-size:18px;margin-bottom:4px}
+footer{padding:22px max(4vw,16px) 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+/* forms */
+.formwrap{max-width:560px;margin:auto;padding:clamp(24px,5vw,56px) 16px}
+.formwrap h1{font-size:32px;line-height:1.1;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2);border-radius:12px;padding:4px;margin:18px 0}
+.seg button{border:0;background:none;padding:10px;min-height:44px;border-radius:9px;font-weight:600;color:var(--mute)}
+.seg button.on{background:#fff;color:var(--venus);box-shadow:0 2px 8px #3b129314}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.inp{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff}
+.inp:focus{border-color:var(--venus)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.ctbox{border:1px dashed var(--venus-m);border-radius:12px;padding:4px 14px 14px;margin-top:10px}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+.err{color:#c2264a;font-size:14px;margin-top:10px}
+/* app */
+.filters{position:sticky;top:65px;z-index:15;background:#fff;border-bottom:1px solid var(--line);padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters .inp{width:auto;padding:9px 10px;min-height:44px}
+.filters .q{flex:1 1 220px}
+.chipt{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px;font-weight:500}
+.chipt.on{background:var(--venus);border-color:var(--venus);color:#fff}
+.clear{background:none;border:0;color:var(--venus);font-weight:600;min-height:44px;padding:0 8px}
+.banner{margin:16px max(4vw,16px) 0;border-radius:14px;background:linear-gradient(100deg,var(--venus-d),var(--venus));color:#fff;padding:18px 20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.banner b{font-family:Sora,sans-serif;font-size:18px}
+.banner .btn{background:#fff;color:var(--venus)}
+.shelf{padding:14px 0 6px}
+.shelf h2{font-size:20px;padding:0 max(4vw,16px);margin-bottom:8px;display:flex;align-items:baseline;gap:10px}
 .shelf h2 small{font:500 13px Inter,sans-serif;color:var(--mute)}
 .wrap{position:relative}
-.row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(4vw,16px) 14px;scrollbar-width:none}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(4vw,16px) 16px;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
-.nav{position:absolute;top:6px;bottom:14px;width:44px;border:0;background:#0a0914b3;font-size:26px;z-index:3;opacity:0;transition:opacity .2s}
+.nav{position:absolute;top:8px;bottom:16px;width:44px;border:0;background:#ffffffd9;font-size:26px;z-index:3;opacity:0;transition:opacity .2s;color:var(--venus)}
 .wrap:hover .nav{opacity:1}.nav.l{left:0}.nav.r{right:0}
 @media(hover:none){.nav{display:none}}
-.card{flex:none;width:clamp(200px,22vw,280px);scroll-snap-align:start;border:0;padding:0;background:var(--bg2);border-radius:10px;overflow:hidden;text-align:left;position:relative;transition:transform .25s,box-shadow .25s}
-.card:hover,.card:focus-visible{transform:scale(1.05);box-shadow:0 14px 40px #000a;z-index:2}
+.gridres{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:12px max(4vw,16px) 30px}
+.gridres .card{width:auto}
+.card{flex:none;width:clamp(210px,22vw,270px);scroll-snap-align:start;border:1px solid var(--line);padding:0;background:#fff;border-radius:12px;overflow:hidden;text-align:left;position:relative;transition:transform .25s,box-shadow .25s}
+.card:hover,.card:focus-visible{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 36px #3b129329;z-index:2}
 .card .art{aspect-ratio:16/9;position:relative}
 .card .art svg{width:100%;height:100%;display:block}
-.badge{position:absolute;top:8px;left:8px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:#0a0914cc}
-.badge.lib{background:var(--ok);color:#06210f}
+.badge{position:absolute;top:8px;left:8px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:#ffffffe6;color:var(--venus-d)}
+.badge.me{background:#ffd84d;color:#3a2a00}
 .pin{position:absolute;top:8px;right:8px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--venus);color:#fff}
-.card .in{padding:10px 12px 12px}
+.card .tx{padding:10px 12px 12px}
 .card h3{font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .sub{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;margin-top:2px}
-.card .sub .m{color:var(--ok);font-weight:600;white-space:nowrap}
-.stars{color:#ffc94d;letter-spacing:1px;font-size:13px}
-.empty{padding:0 max(4vw,16px);color:var(--mute)}
+.card .m{color:var(--ok);font-weight:600;white-space:nowrap}
+.stars{color:#f2a900;letter-spacing:1px;font-size:13px;white-space:nowrap}
+.stars span{color:#ddd6ee}
+.empty{padding:20px max(4vw,16px);color:var(--mute)}
+.count{padding:14px max(4vw,16px) 0;color:var(--mute);font-size:14px}
 /* modal */
-.ov{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:4vh 12px}
+.ov{position:fixed;inset:0;background:#17122b99;z-index:50;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:4vh 12px}
 .ov.open{display:flex}
-.sheet{width:min(860px,100%);background:var(--bg2);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px #000;animation:up .25s ease}
+.sheet{width:min(860px,100%);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px #17122b66;animation:up .25s ease}
+.sheet.sm{width:min(460px,100%)}
 @keyframes up{from{transform:translateY(20px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.sheet{animation:none}.card{transition:none}}
-.sh-art{position:relative;aspect-ratio:16/6.5;min-height:180px}
+.sh-art{position:relative;aspect-ratio:16/6;min-height:170px}
 .sh-art svg{width:100%;height:100%;display:block}
-.sh-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg2) 3%,#14122600 60%)}
-.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#0a0914cc;font-size:22px}
-.sh-tt{position:absolute;left:24px;bottom:14px;right:24px;z-index:1}
-.sh-tt h2{font-size:clamp(26px,4vw,38px);line-height:1.05}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#ffffffe6;font-size:22px}
+.sh-tt{padding:16px 24px 0}
+.sh-tt h2{font-size:clamp(26px,4vw,34px);line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mute);font-size:14px;margin-top:8px}
+.meta .m{color:var(--ok);font-weight:600}
 .body{padding:8px 24px 26px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
-@media(max-width:700px){.body{grid-template-columns:minmax(0,1fr);padding:8px 16px 22px}.sh-tt{left:16px}}
-.lbl{font-size:13px;color:var(--mute);margin:16px 0 8px}
+.lbl{font-size:13px;color:var(--mute);margin:16px 0 8px;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:#7c4dff1f;border:1px solid #7c4dff44;color:var(--venus2);font-size:14px;padding:5px 10px;border-radius:999px}
+.chip{background:var(--venus-l);color:var(--venus-d);font-size:14px;padding:5px 10px;border-radius:999px}
 .rate{display:flex;gap:2px}
-.rate button{background:none;border:0;font-size:28px;line-height:1;width:44px;height:44px;color:#4a4566}
-.rate button.on{color:#ffc94d}
+.rate button{background:none;border:0;font-size:28px;line-height:1;width:44px;height:44px;color:#ddd6ee}
+.rate button.on{color:#f2a900}
 .ct{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;display:grid;gap:2px}
-.ct .n{font-weight:600}
-.ct .c{font-size:13px;color:var(--mute)}
+.ct .n{font-weight:600}.ct .c{font-size:13px;color:var(--mute)}
 .ct .v{font-size:14px;overflow-wrap:anywhere}
 .lock .v{filter:blur(5px);user-select:none}
-.note{font-size:13px;color:var(--mute);margin-top:10px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
 .facts dt{color:var(--mute)}.facts dd{margin:0}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#0a0914;padding:12px 18px;border-radius:10px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.subbox{padding:26px}
+.subbox h2{font-size:26px;margin:4px 0 6px}
+.subbox ul{padding-left:20px;margin:14px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
-footer{padding:20px max(4vw,16px) 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-footer button{background:none;border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;color:var(--mute)}
-@media(max-width:600px){.top{gap:10px}.search{width:100%;order:5}.hero{min-height:440px}.hero:after{background:linear-gradient(0deg,#0a0914 30%,#0a091466 70%,#0a091400)}}
+@media(max-width:800px){.hero,.two,.steps{grid-template-columns:minmax(0,1fr)}.body{grid-template-columns:minmax(0,1fr);padding:8px 16px 22px}.sh-tt{padding:14px 16px 0}.filters{top:auto;position:static}}
+@media(max-width:600px){.hero{gap:28px}.mosaic{transform:none}.mosaic div:nth-child(3n+2){transform:none}.grid2{grid-template-columns:minmax(0,1fr)}.filters .inp{flex:1 1 45%}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="logo"><i></i>NETLEADS</div>
-  <nav class="tabs" id="tabs">
-    <button data-v="all" class="on">Início</button>
+  <button class="logo" data-go="inicio"><i></i>NETLEADS</button>
+  <nav class="tabs" id="tabs" hidden>
+    <button data-v="all">Início</button>
     <button data-v="list">Minha lista</button>
-    <button data-v="lib">Liberados</button>
+    <button data-v="rated">Avaliadas</button>
   </nav>
   <span class="sp"></span>
-  <input class="search" id="q" type="search" placeholder="Buscar empresa, serviço, cidade…" aria-label="Buscar">
-  <span class="cred" title="Créditos para liberar contatos">Créditos: <b id="cr">10</b></span>
+  <span id="pub" class="acts">
+    <button class="btn ghost" data-go="entrar">Entrar</button>
+    <button class="btn pri" data-go="empresa">Cadastrar empresa grátis</button>
+  </span>
+  <span id="priv" class="acts" hidden style="align-items:center">
+    <span id="plan"></span>
+    <button class="btn ghost" id="out">Sair</button>
+  </span>
 </header>
 
-<section class="hero" id="hero"></section>
-<main id="main"></main>
+<!-- PÁGINA INICIAL -->
+<div id="p-inicio" class="page">
+  <div class="land">
+    <section class="hero">
+      <div>
+        <h1>Encontre empresas e fale <em>direto com quem decide</em>.</h1>
+        <p>O Netleads reúne empresas de todo o Brasil em um catálogo para navegar como streaming: escolha, avalie e libere os contatos de quem você quer atender.</p>
+        <div class="acts">
+          <button class="btn pri" data-go="entrar" data-mode="novo">Criar conta</button>
+          <button class="btn sec" data-go="entrar">Já tenho conta</button>
+        </div>
+      </div>
+      <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+    </section>
+  </div>
+  <section class="band"><div class="in">
+    <h2>Dois jeitos de usar</h2>
+    <div class="two">
+      <div class="path hl">
+        <strong>Para quem prospecta</strong>
+        <div class="price">R$ 19,90 <small>/mês</small></div>
+        <ul><li>Todos os contatos liberados (telefone e e-mail)</li><li>Filtros por segmento, estado, porte e serviço</li><li>Minha lista e avaliações das empresas</li><li>Cancele quando quiser</li></ul>
+        <div><button class="btn pri" data-go="entrar" data-mode="novo">Começar agora</button></div>
+      </div>
+      <div class="path">
+        <strong>Para empresas</strong>
+        <div class="price">Grátis</div>
+        <ul class="mute"><li>Cadastre sua empresa, serviços e contatos</li><li>Apareça para quem está procurando fornecedor</li><li>Sem mensalidade para estar no catálogo</li></ul>
+        <div><button class="btn sec" data-go="empresa">Cadastrar minha empresa</button></div>
+      </div>
+    </div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="in">
+    <h2>Como funciona</h2>
+    <div class="steps">
+      <div class="step"><svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="10" fill="none" stroke="#6b2ee6" stroke-width="3.5"/><path d="M25 25l9 9" stroke="#6b2ee6" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Navegue</h3><p class="mute" style="margin:0">Prateleiras por segmento e filtros para achar o perfil certo.</p></div>
+      <div class="step"><svg viewBox="0 0 40 40"><path d="M20 5l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L20 28.6l-9.3 4.9 1.8-10.3L5 15.9l10.4-1.5z" fill="#6b2ee6"/></svg><h3>Escolha e avalie</h3><p class="mute" style="margin:0">Monte sua lista e dê nota para priorizar quem abordar primeiro.</p></div>
+      <div class="step"><svg viewBox="0 0 40 40"><rect x="8" y="18" width="24" height="17" rx="4" fill="#6b2ee6"/><path d="M14 18v-5a6 6 0 0 1 11.5-2.4" fill="none" stroke="#6b2ee6" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Libere os contatos</h3><p class="mute" style="margin:0">Assinantes veem telefone e e-mail de todas as empresas.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ENTRAR / CRIAR CONTA -->
+<div id="p-entrar" class="page" hidden>
+  <div class="formwrap">
+    <h1 id="authTitle">Entrar no Netleads</h1>
+    <p class="mute" style="margin:0">Quer só colocar sua empresa no catálogo? <a href="#empresa" style="color:var(--venus);font-weight:600">Cadastre grátis</a>.</p>
+    <div class="seg"><button data-auth="login" class="on">Entrar</button><button data-auth="novo">Criar conta</button></div>
+    <form id="fAuth" novalidate>
+      <div id="nomeWrap" hidden><label for="aNome">Seu nome</label><input class="inp" id="aNome" autocomplete="name"></div>
+      <label for="aEmail">E-mail</label><input class="inp" id="aEmail" type="email" autocomplete="email">
+      <label for="aSenha">Senha</label><input class="inp" id="aSenha" type="password" autocomplete="current-password">
+      <div class="err" id="aErr" hidden></div>
+      <button class="btn pri" style="width:100%;margin-top:18px" id="aBtn">Entrar</button>
+      <p class="hint">Versão de demonstração: o acesso fica salvo só neste navegador e a senha não é armazenada.</p>
+    </form>
+  </div>
+</div>
+
+<!-- CADASTRO DE EMPRESA -->
+<div id="p-empresa" class="page" hidden>
+  <div class="formwrap">
+    <h1>Cadastre sua empresa grátis</h1>
+    <p class="mute" style="margin:0">Sua empresa aparece no catálogo para assinantes que procuram fornecedores.</p>
+    <form id="fEmp" novalidate>
+      <label for="eNome">Nome da empresa *</label><input class="inp" id="eNome" required>
+      <div class="grid2">
+        <div><label for="eSeg">Segmento *</label><select class="inp" id="eSeg"></select></div>
+        <div><label for="ePorte">Porte</label><select class="inp" id="ePorte"><option>Pequeno porte</option><option>Médio porte</option><option>Grande porte</option></select></div>
+        <div><label for="eCity">Cidade *</label><input class="inp" id="eCity"></div>
+        <div><label for="eUf">UF *</label><select class="inp" id="eUf"></select></div>
+      </div>
+      <label for="eDesc">Sobre a empresa</label><textarea class="inp" id="eDesc" rows="3" placeholder="O que vocês fazem e para quem"></textarea>
+      <label for="eSv">Serviços (separe por vírgula) *</label><input class="inp" id="eSv" placeholder="Ex.: Contabilidade, Folha de pagamento">
+      <div class="ctbox">
+        <label for="cNome">Contato principal *</label><input class="inp" id="cNome" placeholder="Nome">
+        <div class="grid2">
+          <div><label for="cCargo">Cargo</label><input class="inp" id="cCargo"></div>
+          <div><label for="cTel">WhatsApp / telefone *</label><input class="inp" id="cTel" inputmode="tel"></div>
+        </div>
+        <label for="cMail">E-mail *</label><input class="inp" id="cMail" type="email">
+        <p class="hint">Telefone e e-mail só aparecem para assinantes.</p>
+      </div>
+      <div class="err" id="eErr" hidden></div>
+      <button class="btn pri" style="width:100%;margin-top:18px">Publicar minha empresa</button>
+    </form>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="p-app" class="page" hidden>
+  <div class="filters" id="filters">
+    <input class="inp q" id="fq" type="search" placeholder="Buscar empresa, serviço, cidade…" aria-label="Buscar">
+    <select class="inp" id="fSeg" aria-label="Segmento"></select>
+    <select class="inp" id="fUf" aria-label="Estado"></select>
+    <select class="inp" id="fPorte" aria-label="Porte"><option value="">Todos os portes</option><option>Pequeno porte</option><option>Médio porte</option><option>Grande porte</option></select>
+    <select class="inp" id="fOrd" aria-label="Ordenar"><option value="m">Maior match</option><option value="n">Nome A–Z</option><option value="r">Minha avaliação</option></select>
+    <button class="chipt" id="fMin" aria-pressed="false">Mín. 4 estrelas</button>
+    <button class="clear" id="fClr" hidden>Limpar filtros</button>
+  </div>
+  <div class="banner" id="banner"><div><b>Libere todos os contatos por R$ 19,90/mês</b><div style="opacity:.85;font-size:14px">Telefone e e-mail de todas as empresas do catálogo. Cancele quando quiser.</div></div><button class="btn" data-sub>Assinar agora</button></div>
+  <div id="main"></div>
+</div>
 
 <footer>
-  <span>Netleads by Venus Tecnologia · 20 empresas fictícias de exemplo (contatos não são reais).</span>
-  <button id="reset">Restaurar exemplo</button>
+  <span>Netleads by Venus Tecnologia · as 20 empresas iniciais são fictícias, para demonstração (contatos não são reais).</span>
+  <button class="btn ghost" id="reset">Restaurar exemplo</button>
 </footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
@@ -138,145 +284,220 @@ footer button{background:none;border:1px solid var(--line);border-radius:8px;pad
 
 <script>
 {
-const S=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const C=(n,c,t,e)=>({n,c,t,e});
-const D=[
- {id:1,n:"AgroVale Grãos",s:"Agronegócio",city:"Sorriso",uf:"MT",p:"Médio porte",m:97,h:268,d:"Armazenagem e comercialização de soja e milho, com 4 silos e frota própria.",sv:["Armazenagem de grãos","Classificação","Logística rodoviária","Secagem"],ct:[C("Renato Lima","Diretor comercial","(00) 90000-0101","renato@agrovale.exemplo"),C("Paula Souza","Compras","(00) 90000-0102","compras@agrovale.exemplo")]},
- {id:2,n:"Clínica Vitalis",s:"Saúde",city:"Cuiabá",uf:"MT",p:"Pequeno porte",m:92,h:330,d:"Clínica multiespecialidade com agenda cheia e atendimento ainda feito por planilha.",sv:["Consultas","Exames laboratoriais","Fisioterapia"],ct:[C("Dra. Helena Prado","Sócia-administradora","(00) 90000-0201","helena@vitalis.exemplo")]},
- {id:3,n:"Construtora Horizonte",s:"Construção",city:"Goiânia",uf:"GO",p:"Grande porte",m:88,h:28,d:"Incorporação residencial com 6 obras ativas e equipe comercial de 12 corretores.",sv:["Incorporação","Obras residenciais","Reformas corporativas"],ct:[C("Marcos Teles","Gerente de vendas","(00) 90000-0301","marcos@horizonte.exemplo"),C("Bianca Ribeiro","Marketing","(00) 90000-0302","mkt@horizonte.exemplo")]},
- {id:4,n:"Lumen Contabilidade",s:"Serviços",city:"Campo Grande",uf:"MS",p:"Pequeno porte",m:94,h:200,d:"Escritório contábil com 180 clientes; busca organizar a prospecção e o pós-venda.",sv:["Contabilidade","Folha de pagamento","Abertura de empresas","BPO financeiro"],ct:[C("Júlio Andrade","Sócio","(00) 90000-0401","julio@lumen.exemplo")]},
- {id:5,n:"Rota Sul Transportes",s:"Logística",city:"Rondonópolis",uf:"MT",p:"Médio porte",m:85,h:12,d:"Transportadora de cargas secas com 60 caminhões e operação 24h.",sv:["Frete fracionado","Carga lotação","Rastreamento"],ct:[C("Sérgio Mota","Diretor de operações","(00) 90000-0501","sergio@rotasul.exemplo"),C("Aline Costa","Comercial","(00) 90000-0502","comercial@rotasul.exemplo")]},
- {id:6,n:"Bella Forma Academia",s:"Bem-estar",city:"Sinop",uf:"MT",p:"Pequeno porte",m:81,h:310,d:"Rede com 3 unidades e alto volume de leads vindos do Instagram.",sv:["Musculação","Funcional","Avaliação física"],ct:[C("Camila Reis","Proprietária","(00) 90000-0601","camila@bellaforma.exemplo")]},
- {id:7,n:"TechNorte Soluções",s:"Tecnologia",city:"Manaus",uf:"AM",p:"Médio porte",m:90,h:190,d:"Integradora de TI para indústrias da Zona Franca; precisa de CRM para contratos.",sv:["Infraestrutura de TI","Cabeamento","Suporte gerenciado","Backup em nuvem"],ct:[C("Diego Farias","CEO","(00) 90000-0701","diego@technorte.exemplo"),C("Larissa Melo","Pré-vendas","(00) 90000-0702","larissa@technorte.exemplo")]},
- {id:8,n:"Sabor da Terra Alimentos",s:"Indústria",city:"Chapecó",uf:"SC",p:"Grande porte",m:78,h:20,d:"Frigorífico e embutidos com distribuição em 5 estados.",sv:["Embutidos","Cortes congelados","Distribuição B2B"],ct:[C("Ricardo Neves","Gerente comercial","(00) 90000-0801","ricardo@sabordaterra.exemplo")]},
- {id:9,n:"Imobiliária Casa Nova",s:"Imobiliário",city:"Uberlândia",uf:"MG",p:"Pequeno porte",m:96,h:150,d:"Vendas e locação; 400 leads/mês sem funil organizado.",sv:["Venda de imóveis","Locação","Avaliação","Administração de aluguéis"],ct:[C("Fernanda Luz","Diretora","(00) 90000-0901","fernanda@casanova.exemplo"),C("Otávio Prado","Captação","(00) 90000-0902","captacao@casanova.exemplo")]},
- {id:10,n:"Odonto Sorriso Pleno",s:"Saúde",city:"Londrina",uf:"PR",p:"Pequeno porte",m:87,h:350,d:"Rede de 2 clínicas odontológicas com foco em implantes e ortodontia.",sv:["Implantes","Ortodontia","Clareamento"],ct:[C("Dr. André Pires","Sócio","(00) 90000-1001","andre@sorrisopleno.exemplo")]},
- {id:11,n:"Escola Saber Mais",s:"Educação",city:"Várzea Grande",uf:"MT",p:"Médio porte",m:83,h:45,d:"Ensino infantil e fundamental; matrículas concentradas no 2º semestre.",sv:["Educação infantil","Fundamental I e II","Contraturno"],ct:[C("Regina Alves","Diretora","(00) 90000-1101","regina@sabermais.exemplo"),C("Tiago Nunes","Secretaria","(00) 90000-1102","secretaria@sabermais.exemplo")]},
- {id:12,n:"Solar Prime Energia",s:"Energia",city:"Palmas",uf:"TO",p:"Médio porte",m:93,h:42,d:"Projetos fotovoltaicos residenciais e rurais; ciclo de venda longo.",sv:["Energia solar","Projetos rurais","Manutenção de usinas"],ct:[C("Leonardo Brito","Diretor comercial","(00) 90000-1201","leo@solarprime.exemplo")]},
- {id:13,n:"Moda Viva Atacado",s:"Varejo",city:"Fortaleza",uf:"CE",p:"Médio porte",m:76,h:300,d:"Atacado de confecção com representantes em todo o Nordeste.",sv:["Atacado de roupas","Private label","E-commerce B2B"],ct:[C("Natália Rocha","Gerente de vendas","(00) 90000-1301","natalia@modaviva.exemplo")]},
- {id:14,n:"Auto Center Pneuforte",s:"Automotivo",city:"Lucas do Rio Verde",uf:"MT",p:"Pequeno porte",m:80,h:0,d:"Pneus, alinhamento e revisão para frota leve e agrícola.",sv:["Pneus","Alinhamento","Revisão de frotas"],ct:[C("Edson Paiva","Proprietário","(00) 90000-1401","edson@pneuforte.exemplo")]},
- {id:15,n:"Verde Campo Insumos",s:"Agronegócio",city:"Rio Verde",uf:"GO",p:"Grande porte",m:91,h:95,d:"Revenda de defensivos e sementes com 25 consultores de campo.",sv:["Sementes","Defensivos","Assistência agronômica"],ct:[C("Gustavo Lemos","Gerente regional","(00) 90000-1501","gustavo@verdecampo.exemplo"),C("Marina Dias","Inteligência comercial","(00) 90000-1502","marina@verdecampo.exemplo")]},
- {id:16,n:"Hotel Pantanal Park",s:"Turismo",city:"Poconé",uf:"MT",p:"Médio porte",m:84,h:170,d:"Hotel-fazenda com pacotes de ecoturismo e eventos corporativos.",sv:["Hospedagem","Ecoturismo","Eventos corporativos"],ct:[C("Lívia Campos","Gerente de reservas","(00) 90000-1601","reservas@pantanalpark.exemplo")]},
- {id:17,n:"Advocacia Mendes & Prado",s:"Jurídico",city:"Brasília",uf:"DF",p:"Pequeno porte",m:79,h:225,d:"Escritório tributário e trabalhista atendendo empresas do agro.",sv:["Direito tributário","Trabalhista empresarial","Recuperação de créditos"],ct:[C("Dr. Paulo Mendes","Sócio","(00) 90000-1701","paulo@mendesprado.exemplo")]},
- {id:18,n:"Farmácia Bem Viver",s:"Saúde",city:"Porto Velho",uf:"RO",p:"Médio porte",m:74,h:140,d:"Rede regional com 9 lojas e programa de fidelidade próprio.",sv:["Varejo farmacêutico","Manipulação","Entrega em domicílio"],ct:[C("Cláudio Serra","Diretor","(00) 90000-1801","claudio@bemviver.exemplo")]},
- {id:19,n:"Metalúrgica Forja MT",s:"Indústria",city:"Cuiabá",uf:"MT",p:"Médio porte",m:86,h:8,d:"Estruturas metálicas e silos sob medida; orçamentos ainda por e-mail.",sv:["Estruturas metálicas","Silos","Caldeiraria"],ct:[C("Roberto Farias","Diretor industrial","(00) 90000-1901","roberto@forjamt.exemplo"),C("Jéssica Lima","Orçamentos","(00) 90000-1902","orcamentos@forjamt.exemplo")]},
- {id:20,n:"Pet Feliz Clínica Vet",s:"Pet",city:"Ribeirão Preto",uf:"SP",p:"Pequeno porte",m:82,h:55,d:"Clínica 24h com banho e tosa; quer reativar clientes antigos.",sv:["Clínica 24h","Banho e tosa","Vacinação"],ct:[C("Mariana Torres","Médica-veterinária e sócia","(00) 90000-2001","mariana@petfeliz.exemplo")]}
+const BASE=[
+ {id:1,n:"AgroVale Grãos",s:"Agronegócio",city:"Sorriso",uf:"MT",p:"Médio porte",m:97,d:"Armazenagem e comercialização de soja e milho, com 4 silos e frota própria.",sv:["Armazenagem de grãos","Classificação","Logística rodoviária","Secagem"],ct:[C("Renato Lima","Diretor comercial","(00) 90000-0101","renato@agrovale.exemplo"),C("Paula Souza","Compras","(00) 90000-0102","compras@agrovale.exemplo")]},
+ {id:2,n:"Clínica Vitalis",s:"Saúde",city:"Cuiabá",uf:"MT",p:"Pequeno porte",m:92,d:"Clínica multiespecialidade com agenda cheia e atendimento ainda feito por planilha.",sv:["Consultas","Exames laboratoriais","Fisioterapia"],ct:[C("Dra. Helena Prado","Sócia-administradora","(00) 90000-0201","helena@vitalis.exemplo")]},
+ {id:3,n:"Construtora Horizonte",s:"Construção",city:"Goiânia",uf:"GO",p:"Grande porte",m:88,d:"Incorporação residencial com 6 obras ativas e equipe comercial de 12 corretores.",sv:["Incorporação","Obras residenciais","Reformas corporativas"],ct:[C("Marcos Teles","Gerente de vendas","(00) 90000-0301","marcos@horizonte.exemplo"),C("Bianca Ribeiro","Marketing","(00) 90000-0302","mkt@horizonte.exemplo")]},
+ {id:4,n:"Lumen Contabilidade",s:"Serviços",city:"Campo Grande",uf:"MS",p:"Pequeno porte",m:94,d:"Escritório contábil com 180 clientes; busca organizar a prospecção e o pós-venda.",sv:["Contabilidade","Folha de pagamento","Abertura de empresas","BPO financeiro"],ct:[C("Júlio Andrade","Sócio","(00) 90000-0401","julio@lumen.exemplo")]},
+ {id:5,n:"Rota Sul Transportes",s:"Logística",city:"Rondonópolis",uf:"MT",p:"Médio porte",m:85,d:"Transportadora de cargas secas com 60 caminhões e operação 24h.",sv:["Frete fracionado","Carga lotação","Rastreamento"],ct:[C("Sérgio Mota","Diretor de operações","(00) 90000-0501","sergio@rotasul.exemplo"),C("Aline Costa","Comercial","(00) 90000-0502","comercial@rotasul.exemplo")]},
+ {id:6,n:"Bella Forma Academia",s:"Bem-estar",city:"Sinop",uf:"MT",p:"Pequeno porte",m:81,d:"Rede com 3 unidades e alto volume de leads vindos do Instagram.",sv:["Musculação","Funcional","Avaliação física"],ct:[C("Camila Reis","Proprietária","(00) 90000-0601","camila@bellaforma.exemplo")]},
+ {id:7,n:"TechNorte Soluções",s:"Tecnologia",city:"Manaus",uf:"AM",p:"Médio porte",m:90,d:"Integradora de TI para indústrias da Zona Franca; precisa de CRM para contratos.",sv:["Infraestrutura de TI","Cabeamento","Suporte gerenciado","Backup em nuvem"],ct:[C("Diego Farias","CEO","(00) 90000-0701","diego@technorte.exemplo"),C("Larissa Melo","Pré-vendas","(00) 90000-0702","larissa@technorte.exemplo")]},
+ {id:8,n:"Sabor da Terra Alimentos",s:"Indústria",city:"Chapecó",uf:"SC",p:"Grande porte",m:78,d:"Frigorífico e embutidos com distribuição em 5 estados.",sv:["Embutidos","Cortes congelados","Distribuição B2B"],ct:[C("Ricardo Neves","Gerente comercial","(00) 90000-0801","ricardo@sabordaterra.exemplo")]},
+ {id:9,n:"Imobiliária Casa Nova",s:"Imobiliário",city:"Uberlândia",uf:"MG",p:"Pequeno porte",m:96,d:"Vendas e locação; 400 leads/mês sem funil organizado.",sv:["Venda de imóveis","Locação","Avaliação","Administração de aluguéis"],ct:[C("Fernanda Luz","Diretora","(00) 90000-0901","fernanda@casanova.exemplo"),C("Otávio Prado","Captação","(00) 90000-0902","captacao@casanova.exemplo")]},
+ {id:10,n:"Odonto Sorriso Pleno",s:"Saúde",city:"Londrina",uf:"PR",p:"Pequeno porte",m:87,d:"Rede de 2 clínicas odontológicas com foco em implantes e ortodontia.",sv:["Implantes","Ortodontia","Clareamento"],ct:[C("Dr. André Pires","Sócio","(00) 90000-1001","andre@sorrisopleno.exemplo")]},
+ {id:11,n:"Escola Saber Mais",s:"Educação",city:"Várzea Grande",uf:"MT",p:"Médio porte",m:83,d:"Ensino infantil e fundamental; matrículas concentradas no 2º semestre.",sv:["Educação infantil","Fundamental I e II","Contraturno"],ct:[C("Regina Alves","Diretora","(00) 90000-1101","regina@sabermais.exemplo"),C("Tiago Nunes","Secretaria","(00) 90000-1102","secretaria@sabermais.exemplo")]},
+ {id:12,n:"Solar Prime Energia",s:"Energia",city:"Palmas",uf:"TO",p:"Médio porte",m:93,d:"Projetos fotovoltaicos residenciais e rurais; ciclo de venda longo.",sv:["Energia solar","Projetos rurais","Manutenção de usinas"],ct:[C("Leonardo Brito","Diretor comercial","(00) 90000-1201","leo@solarprime.exemplo")]},
+ {id:13,n:"Moda Viva Atacado",s:"Varejo",city:"Fortaleza",uf:"CE",p:"Médio porte",m:76,d:"Atacado de confecção com representantes em todo o Nordeste.",sv:["Atacado de roupas","Private label","E-commerce B2B"],ct:[C("Natália Rocha","Gerente de vendas","(00) 90000-1301","natalia@modaviva.exemplo")]},
+ {id:14,n:"Auto Center Pneuforte",s:"Automotivo",city:"Lucas do Rio Verde",uf:"MT",p:"Pequeno porte",m:80,d:"Pneus, alinhamento e revisão para frota leve e agrícola.",sv:["Pneus","Alinhamento","Revisão de frotas"],ct:[C("Edson Paiva","Proprietário","(00) 90000-1401","edson@pneuforte.exemplo")]},
+ {id:15,n:"Verde Campo Insumos",s:"Agronegócio",city:"Rio Verde",uf:"GO",p:"Grande porte",m:91,d:"Revenda de defensivos e sementes com 25 consultores de campo.",sv:["Sementes","Defensivos","Assistência agronômica"],ct:[C("Gustavo Lemos","Gerente regional","(00) 90000-1501","gustavo@verdecampo.exemplo"),C("Marina Dias","Inteligência comercial","(00) 90000-1502","marina@verdecampo.exemplo")]},
+ {id:16,n:"Hotel Pantanal Park",s:"Turismo",city:"Poconé",uf:"MT",p:"Médio porte",m:84,d:"Hotel-fazenda com pacotes de ecoturismo e eventos corporativos.",sv:["Hospedagem","Ecoturismo","Eventos corporativos"],ct:[C("Lívia Campos","Gerente de reservas","(00) 90000-1601","reservas@pantanalpark.exemplo")]},
+ {id:17,n:"Advocacia Mendes & Prado",s:"Jurídico",city:"Brasília",uf:"DF",p:"Pequeno porte",m:79,d:"Escritório tributário e trabalhista atendendo empresas do agro.",sv:["Direito tributário","Trabalhista empresarial","Recuperação de créditos"],ct:[C("Dr. Paulo Mendes","Sócio","(00) 90000-1701","paulo@mendesprado.exemplo")]},
+ {id:18,n:"Farmácia Bem Viver",s:"Saúde",city:"Porto Velho",uf:"RO",p:"Médio porte",m:74,d:"Rede regional com 9 lojas e programa de fidelidade próprio.",sv:["Varejo farmacêutico","Manipulação","Entrega em domicílio"],ct:[C("Cláudio Serra","Diretor","(00) 90000-1801","claudio@bemviver.exemplo")]},
+ {id:19,n:"Metalúrgica Forja MT",s:"Indústria",city:"Cuiabá",uf:"MT",p:"Médio porte",m:86,d:"Estruturas metálicas e silos sob medida; orçamentos ainda por e-mail.",sv:["Estruturas metálicas","Silos","Caldeiraria"],ct:[C("Roberto Farias","Diretor industrial","(00) 90000-1901","roberto@forjamt.exemplo"),C("Jéssica Lima","Orçamentos","(00) 90000-1902","orcamentos@forjamt.exemplo")]},
+ {id:20,n:"Pet Feliz Clínica Vet",s:"Pet",city:"Ribeirão Preto",uf:"SP",p:"Pequeno porte",m:82,d:"Clínica 24h com banho e tosa; quer reativar clientes antigos.",sv:["Clínica 24h","Banho e tosa","Vacinação"],ct:[C("Mariana Torres","Médica-veterinária e sócia","(00) 90000-2001","mariana@petfeliz.exemplo")]}
 ];
-const CRED0=10, KEY="netleads-v1";
-let st={list:[],lib:[],rate:{},cred:CRED0};
+const SEGS=["Agronegócio","Automotivo","Bem-estar","Construção","Educação","Energia","Imobiliário","Indústria","Jurídico","Logística","Pet","Saúde","Serviços","Tecnologia","Turismo","Varejo","Outro"];
+const UFS="AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
+const KEY="netleads-v2";
+const fresh=()=>({user:null,sub:false,list:[],rate:{},mine:[]});
+let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st={...st,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-let view="all",q="";
 const $=id=>document.getElementById(id);
-const inList=id=>st.list.includes(id), isLib=id=>st.lib.includes(id);
+const all=()=>[...st.mine,...BASE];
+const inList=id=>st.list.includes(id);
+const hue=id=>(id*47+250)%360;
 const ini=n=>n.replace(/&/g,'').split(/\s+/).filter(w=>w.length>2||/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+let view="all",authMode="login",GID=0;
+const F={q:"",seg:"",uf:"",porte:"",ord:"m",min:false};
 
 function art(c,big){
-  const h=c.h,id="g"+c.id+(big?"b":"");
-  const rings=[0,1,2,3].map(i=>`<circle cx="${big?1250:300}" cy="${big?120:40}" r="${(big?160:60)+i*(big?110:42)}" fill="none" stroke="#fff" stroke-opacity="${.09-i*.018}" stroke-width="${big?2:1.2}"/>`).join('');
-  const W=big?1600:400,H=big?650:225;
+  const id="g"+(++GID),W=big?1600:400,H=big?600:225,h=hue(c.id);
+  const cx=big?1300:310,cy=big?110:42;
+  const rings=[0,1,2,3].map(i=>`<circle cx="${cx}" cy="${cy}" r="${(big?150:58)+i*(big?105:40)}" fill="none" stroke="#fff" stroke-opacity="${.22-i*.045}" stroke-width="${big?2:1.2}"/>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-  <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h} 70% 42%)"/><stop offset=".55" stop-color="#3b1f99"/><stop offset="1" stop-color="#0a0914"/></linearGradient>
-  <radialGradient id="${id}p" cx=".3" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="#b69bff"/><stop offset="1" stop-color="#7c4dff" stop-opacity="0"/></radialGradient></defs>
-  <rect width="${W}" height="${H}" fill="url(#${id})"/>${rings}
-  <circle cx="${big?1250:300}" cy="${big?120:40}" r="${big?90:34}" fill="url(#${id}p)"/>
-  <text x="${big?1100:24}" y="${big?560:H-26}" font-family="Sora,sans-serif" font-weight="800" font-size="${big?300:110}" fill="#fff" fill-opacity="${big?.12:.9}" letter-spacing="-6">${S(ini(c.n))}</text></svg>`;
+  <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h} 72% 58%)"/><stop offset=".6" stop-color="#6b2ee6"/><stop offset="1" stop-color="#3b1293"/></linearGradient>
+  <radialGradient id="${id}p" cx=".32" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#e6dcff"/><stop offset="1" stop-color="#b79bff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#${id})"/>${rings}<circle cx="${cx}" cy="${cy}" r="${big?85:32}" fill="url(#${id}p)"/>
+  <text x="${big?60:22}" y="${big?H-50:H-24}" font-family="Sora,sans-serif" font-weight="800" font-size="${big?260:104}" fill="#fff" fill-opacity="${big?.2:.95}" letter-spacing="-5">${S(ini(c.n))}</text></svg>`;
 }
-const stars=id=>{const r=st.rate[id]||0;return r?'★'.repeat(r)+'<span style="color:#4a4566">'+'★'.repeat(5-r)+'</span>':''};
+const stars=id=>{const r=st.rate[id]||0;return r?'★'.repeat(r)+'<span>'+'★'.repeat(5-r)+'</span>':''};
+const isMine=c=>st.mine.some(x=>x.id===c.id);
 
 function card(c){
   return `<button class="card" data-id="${c.id}" aria-label="${S(c.n)}">
-   <div class="art">${art(c)}${isLib(c.id)?'<span class="badge lib">Liberado</span>':`<span class="badge">${S(c.s)}</span>`}${inList(c.id)?'<span class="pin">Na lista</span>':''}</div>
-   <div class="in"><h3>${S(c.n)}</h3><div class="sub"><span>${S(c.city)}/${S(c.uf)}</span><span class="m">${c.m}% match</span></div>
-   <div class="sub"><span>${S(c.sv.length)} serviços · ${c.ct.length} contato${c.ct.length>1?'s':''}</span><span class="stars">${stars(c.id)}</span></div></div></button>`;
+   <div class="art">${art(c)}${isMine(c)?'<span class="badge me">Sua empresa</span>':`<span class="badge">${S(c.s)}</span>`}${inList(c.id)?'<span class="pin">Na lista</span>':''}</div>
+   <div class="tx"><h3>${S(c.n)}</h3><div class="sub"><span>${S(c.city)}/${S(c.uf)}</span><span class="m">${c.m}% match</span></div>
+   <div class="sub"><span>${c.sv.length} serviço${c.sv.length>1?'s':''} · ${c.ct.length} contato${c.ct.length>1?'s':''}</span><span class="stars">${stars(c.id)}</span></div></div></button>`;
 }
-function shelf(title,arr,sub){
-  if(!arr.length)return '';
-  return `<section class="shelf"><h2>${S(title)}${sub?`<small>${S(sub)}</small>`:''}</h2><div class="wrap">
-  <button class="nav l" aria-label="Anterior">‹</button><div class="row">${arr.map(card).join('')}</div><button class="nav r" aria-label="Próximo">›</button></div></section>`;
-}
-function match(c){if(!q)return true;const t=(c.n+' '+c.s+' '+c.city+' '+c.uf+' '+c.sv.join(' ')+' '+c.d).toLowerCase();return t.includes(q)}
+const shelf=(t,a,sub)=>!a.length?'':`<section class="shelf"><h2>${S(t)}${sub?`<small>${S(sub)}</small>`:''}</h2><div class="wrap"><button class="nav l" aria-label="Anterior">‹</button><div class="row">${a.map(card).join('')}</div><button class="nav r" aria-label="Próximo">›</button></div></section>`;
 
-function render(){
-  const all=D.filter(match);
-  const hc=[...all].filter(c=>!isLib(c.id)).sort((a,b)=>b.m-a.m)[0]||all[0];
-  $('hero').style.display=(view==='all'&&hc)?'':'none';
-  if(hc)$('hero').innerHTML=`<div class="art">${art(hc,true)}</div><div class="tx">
-    <div class="kick">● Lead em destaque</div><h1>${S(hc.n)}</h1>
-    <div class="meta"><span class="m">${hc.m}% match</span><span>${S(hc.s)}</span><span>${S(hc.city)}/${S(hc.uf)}</span><span>${S(hc.p)}</span></div>
-    <p>${S(hc.d)}</p><div class="acts">
-    <button class="btn pri" data-open="${hc.id}">▶ Ver empresa</button>
-    <button class="btn sec" data-tog="${hc.id}">${inList(hc.id)?'✓ Na minha lista':'+ Minha lista'}</button></div></div>`;
-  let h='';
-  if(view==='all'){
-    h+=shelf('Em alta pra você',[...all].sort((a,b)=>b.m-a.m).slice(0,10),'maior compatibilidade');
-    h+=shelf('Minha lista',all.filter(c=>inList(c.id)));
-    h+=shelf('Contatos liberados',all.filter(c=>isLib(c.id)));
-    h+=shelf('Avaliadas por você',all.filter(c=>st.rate[c.id]).sort((a,b)=>st.rate[b.id]-st.rate[a.id]));
-    const segs=[...new Set(all.map(c=>c.s))];
-    const grp={"Saúde e bem-estar":["Saúde","Bem-estar","Pet"],"Agro e energia":["Agronegócio","Energia"],"Indústria e construção":["Indústria","Construção","Automotivo"],"Serviços e jurídico":["Serviços","Jurídico","Tecnologia","Educação"],"Comércio, turismo e logística":["Varejo","Turismo","Logística","Imobiliário"]};
-    for(const [g,ss] of Object.entries(grp))h+=shelf(g,all.filter(c=>ss.includes(c.s)));
-    h+=shelf('Mato Grosso',all.filter(c=>c.uf==='MT'),'perto da Venus');
-    if(!segs.length)h='<p class="empty">Nenhuma empresa encontrada para essa busca.</p>';
-  }else if(view==='list'){
-    const a=all.filter(c=>inList(c.id));
-    h=shelf('Minha lista',a,a.length+' escolhidas')||'<section class="shelf"><h2>Minha lista</h2><p class="empty">Você ainda não escolheu nenhuma empresa. Abra um card e toque em “+ Minha lista”.</p></section>';
+function filtered(){
+  const q=F.q.toLowerCase();
+  let a=all().filter(c=>(!q||(c.n+' '+c.s+' '+c.city+' '+c.uf+' '+c.sv.join(' ')+' '+c.d).toLowerCase().includes(q))&&(!F.seg||c.s===F.seg)&&(!F.uf||c.uf===F.uf)&&(!F.porte||c.p===F.porte)&&(!F.min||(st.rate[c.id]||0)>=4));
+  if(view==='list')a=a.filter(c=>inList(c.id));
+  if(view==='rated')a=a.filter(c=>st.rate[c.id]);
+  const o={m:(x,y)=>y.m-x.m,n:(x,y)=>x.n.localeCompare(y.n,'pt'),r:(x,y)=>(st.rate[y.id]||0)-(st.rate[x.id]||0)||y.m-x.m}[F.ord];
+  return a.sort(o);
+}
+const active=()=>!!(F.q||F.seg||F.uf||F.porte||F.min||F.ord!=='m');
+
+function renderApp(){
+  const a=filtered();let h='';
+  $('fClr').hidden=!active();
+  $('banner').hidden=st.sub;
+  if(view==='all'&&!active()){
+    if(st.mine.length)h+=shelf('Sua empresa no catálogo',st.mine);
+    h+=shelf('Em alta pra você',a.slice(0,10),'maior compatibilidade');
+    h+=shelf('Minha lista',a.filter(c=>inList(c.id)));
+    const grp={"Saúde e bem-estar":["Saúde","Bem-estar","Pet"],"Agro e energia":["Agronegócio","Energia"],"Indústria e construção":["Indústria","Construção","Automotivo"],"Serviços, tecnologia e educação":["Serviços","Jurídico","Tecnologia","Educação","Outro"],"Comércio, turismo e logística":["Varejo","Turismo","Logística","Imobiliário"]};
+    for(const [g,ss] of Object.entries(grp))h+=shelf(g,a.filter(c=>ss.includes(c.s)));
+    h+=shelf('Mato Grosso',a.filter(c=>c.uf==='MT'));
   }else{
-    const a=all.filter(c=>isLib(c.id));
-    h=shelf('Contatos liberados',a,a.length+' empresas')||'<section class="shelf"><h2>Contatos liberados</h2><p class="empty">Nenhum contato liberado ainda. Cada liberação usa 1 crédito.</p></section>';
+    const tt={all:'Resultados',list:'Minha lista',rated:'Avaliadas por você'}[view];
+    h=`<p class="count">${tt} · ${a.length} empresa${a.length===1?'':'s'}</p>`+(a.length?`<div class="gridres">${a.map(card).join('')}</div>`:`<p class="empty">${view==='list'&&!active()?'Você ainda não escolheu nenhuma empresa. Abra um card e toque em “Escolher”.':view==='rated'&&!active()?'Você ainda não avaliou nenhuma empresa.':'Nenhuma empresa com esses filtros.'}</p>`);
   }
   $('main').innerHTML=h;
-  $('cr').textContent=st.cred;
   for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.v===view);
 }
 
+function renderTop(){
+  const on=!!st.user;
+  $('pub').hidden=on;$('priv').hidden=!on;
+  $('tabs').hidden=!on||page()!=='app';
+  $('plan').innerHTML=st.sub?'<span class="pill sub">Assinante ✓</span>':'<button class="btn sec" data-sub style="min-height:40px;padding:8px 14px">Assinar R$ 19,90</button>';
+}
+const page=()=>{const h=location.hash.slice(1);return["inicio","entrar","empresa","app"].includes(h)?h:(st.user?"app":"inicio")};
+function route(){
+  let p=page();
+  if(p==='app'&&!st.user){p='entrar'}
+  if(p==='entrar'&&st.user){p='app'}
+  document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!=='p-'+p);
+  if(p==='app')renderApp();
+  renderTop();window.scrollTo(0,0);
+}
+function go(p){if(location.hash==='#'+p)route();else location.hash=p}
+
+function setAuth(m){
+  authMode=m;
+  document.querySelectorAll('[data-auth]').forEach(b=>b.classList.toggle('on',b.dataset.auth===m));
+  $('nomeWrap').hidden=m!=='novo';
+  $('authTitle').textContent=m==='novo'?'Crie sua conta':'Entrar no Netleads';
+  $('aBtn').textContent=m==='novo'?'Criar conta grátis':'Entrar';
+  $('aSenha').autocomplete=m==='novo'?'new-password':'current-password';
+  $('aErr').hidden=true;
+}
+
 function openC(id){
-  const c=D.find(x=>x.id===id);if(!c)return;
-  const lib=isLib(id),r=st.rate[id]||0;
-  $('sheet').innerHTML=`<div class="sh-art">${art(c,true)}<button class="x" data-close aria-label="Fechar">×</button>
-   <div class="sh-tt"><h2>${S(c.n)}</h2><div class="meta"><span class="m">${c.m}% match</span><span>${S(c.s)}</span><span>${S(c.city)}/${S(c.uf)}</span><span>${S(c.p)}</span></div></div></div>
+  const c=all().find(x=>x.id===id);if(!c)return;
+  const lib=st.sub||isMine(c),r=st.rate[id]||0;
+  $('sheet').className='sheet';
+  $('sheet').innerHTML=`<div class="sh-art">${art(c,true)}<button class="x" data-close aria-label="Fechar">×</button></div>
+   <div class="sh-tt"><h2>${S(c.n)}</h2><div class="meta"><span class="m">${c.m}% match</span><span>${S(c.s)}</span><span>${S(c.city)}/${S(c.uf)}</span><span>${S(c.p)}</span></div></div>
    <div class="body"><div>
-     <div class="acts">
-       <button class="btn ${inList(id)?'ok':'pri'}" data-tog="${id}">${inList(id)?'✓ Escolhida':'+ Escolher'}</button>
-       ${lib?'<button class="btn ok" disabled>✓ Contatos liberados</button>':`<button class="btn hot" data-lib="${id}" ${st.cred<1?'disabled':''}>🔓 Liberar contatos · 1 crédito</button>`}
+     <div class="acts" style="margin-top:14px">
+       <button class="btn ${inList(id)?'okb':'pri'}" data-tog="${id}">${inList(id)?'✓ Escolhida':'+ Escolher'}</button>
+       ${lib?'':'<button class="btn sec" data-sub>Liberar contatos · R$ 19,90/mês</button>'}
      </div>
-     <p style="margin:16px 0 0">${S(c.d)}</p>
+     <p style="margin:16px 0 0">${S(c.d||'')}</p>
      <div class="lbl">Serviços</div><div class="chips">${c.sv.map(s=>`<span class="chip">${S(s)}</span>`).join('')}</div>
      <div class="lbl">Sua avaliação</div>
-     <div class="rate" role="radiogroup" aria-label="Avaliação">${[1,2,3,4,5].map(i=>`<button data-rate="${i}" data-id="${id}" class="${i<=r?'on':''}" aria-label="${i} estrela${i>1?'s':''}">★</button>`).join('')}</div>
-     ${r?`<div class="note">${['','Fraco','Regular','Bom','Muito bom','Excelente'][r]} — toque de novo na mesma estrela para limpar.</div>`:''}
+     <div class="rate" aria-label="Avaliação">${[1,2,3,4,5].map(i=>`<button data-rate="${i}" data-rid="${id}" class="${i<=r?'on':''}" aria-label="${i} estrela${i>1?'s':''}">★</button>`).join('')}</div>
+     ${r?`<div class="note">${['','Fraco','Regular','Bom','Muito bom','Excelente'][r]} · toque de novo na mesma estrela para limpar.</div>`:''}
    </div><div>
-     <div class="lbl" style="margin-top:4px">Contatos (${c.ct.length})</div>
-     ${c.ct.map(k=>`<div class="ct ${lib?'':'lock'}"><span class="n">${S(k.n)}</span><span class="c">${S(k.c)}</span>
+     <div class="lbl" style="margin-top:14px">Contatos (${c.ct.length})</div>
+     ${c.ct.map(k=>`<div class="ct ${lib?'':'lock'}"><span class="n">${S(k.n)}</span><span class="c">${S(k.c||'')}</span>
        <span class="v">${lib?S(k.t):'(00) 9••••-••••'}</span><span class="v">${lib?S(k.e):'••••••@••••.com.br'}</span>
-       ${lib?`<button class="btn sec" style="margin-top:6px;min-height:36px;padding:6px 12px;font-size:14px" data-copy="${S(k.n+' — '+k.c+' — '+k.t+' — '+k.e)}">Copiar</button>`:''}</div>`).join('')}
-     <div class="note">${lib?'Contatos liberados para a sua conta.':'Nome e cargo são visíveis; telefone e e-mail aparecem depois de liberar.'}</div>
+       ${lib?`<button class="btn sec" style="margin-top:6px;min-height:36px;padding:6px 12px;font-size:14px" data-copy="${S(k.n+' · '+(k.c||'')+' · '+k.t+' · '+k.e)}">Copiar contato</button>`:''}</div>`).join('')}
+     <div class="note">${lib?'Contatos liberados pela sua assinatura.':'Nome e cargo ficam visíveis. Telefone e e-mail são liberados para assinantes.'}</div>
      <div class="lbl">Ficha</div>
-     <dl class="facts"><dt>Segmento</dt><dd>${S(c.s)}</dd><dt>Porte</dt><dd>${S(c.p)}</dd><dt>Local</dt><dd>${S(c.city)}/${S(c.uf)}</dd><dt>Status</dt><dd>${lib?'Liberado':inList(id)?'Escolhida':'Disponível'}</dd></dl>
+     <dl class="facts"><dt>Segmento</dt><dd>${S(c.s)}</dd><dt>Porte</dt><dd>${S(c.p)}</dd><dt>Local</dt><dd>${S(c.city)}/${S(c.uf)}</dd></dl>
    </div></div>`;
-  $('ov').classList.add('open');$('ov').dataset.id=id;document.body.style.overflow='hidden';
+  openOv(id);
 }
-const closeC=()=>{$('ov').classList.remove('open');document.body.style.overflow='';delete $('ov').dataset.id};
-const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)};
-const refresh=()=>{save();render();const o=$('ov').dataset.id;if(o)openC(+o)};
+function openSub(){
+  $('sheet').className='sheet sm';
+  $('sheet').innerHTML=`<div class="subbox"><button class="x" data-close aria-label="Fechar" style="position:static;float:right;background:var(--bg2)">×</button>
+   <span class="pill sub" style="background:var(--venus-l);color:var(--venus)">Plano Netleads</span>
+   <h2>R$ 19,90<small style="font:500 16px Inter"> /mês</small></h2>
+   <p class="mute" style="margin:0">Libera os contatos de todas as empresas do catálogo.</p>
+   <ul><li>Telefone e e-mail de todos os contatos</li><li>Novas empresas entram todo dia</li><li>Filtros, minha lista e avaliações</li><li>Cancele quando quiser</li></ul>
+   ${st.user?`<button class="btn pri" style="width:100%" id="doSub">Assinar agora</button>`:`<button class="btn pri" style="width:100%" data-go="entrar" data-mode="novo">Criar conta para assinar</button>`}
+   <p class="hint">Versão de demonstração: nenhuma cobrança é feita. O pagamento real entra quando a cobrança recorrente for integrada.</p></div>`;
+  openOv('');
+}
+function openOv(id){$('ov').classList.add('open');$('ov').dataset.id=id;document.body.style.overflow='hidden'}
+const closeOv=()=>{$('ov').classList.remove('open');document.body.style.overflow='';$('ov').dataset.id=''};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000)};
+const refresh=()=>{save();renderTop();if(page()==='app')renderApp();const o=$('ov').dataset.id;if(o&&$('ov').classList.contains('open'))openC(+o)};
+
+/* filtros */
+$('fSeg').innerHTML='<option value="">Todos os segmentos</option>'+SEGS.map(s=>`<option>${s}</option>`).join('');
+$('fUf').innerHTML='<option value="">Todos os estados</option>'+UFS.map(s=>`<option>${s}</option>`).join('');
+$('eSeg').innerHTML='<option value="">Escolha…</option>'+SEGS.map(s=>`<option>${s}</option>`).join('');
+$('eUf').innerHTML='<option value="">UF</option>'+UFS.map(s=>`<option>${s}</option>`).join('');
+$('mosaic').innerHTML=BASE.slice(0,9).map(c=>`<div>${art(c)}</div>`).join('');
+const bindF=(el,k)=>el.addEventListener(el.tagName==='INPUT'?'input':'change',e=>{F[k]=e.target.value;renderApp()});
+bindF($('fq'),'q');bindF($('fSeg'),'seg');bindF($('fUf'),'uf');bindF($('fPorte'),'porte');bindF($('fOrd'),'ord');
+$('fMin').onclick=()=>{F.min=!F.min;$('fMin').classList.toggle('on',F.min);$('fMin').setAttribute('aria-pressed',F.min);renderApp()};
+$('fClr').onclick=()=>{Object.assign(F,{q:"",seg:"",uf:"",porte:"",ord:"m",min:false});$('fq').value=$('fSeg').value=$('fUf').value=$('fPorte').value="";$('fOrd').value='m';$('fMin').classList.remove('on');renderApp()};
+
+/* login / conta */
+$('fAuth').addEventListener('submit',e=>{
+  e.preventDefault();
+  const em=$('aEmail').value.trim(),pw=$('aSenha').value,nm=$('aNome').value.trim(),err=$('aErr');
+  const bad=authMode==='novo'&&!nm?'Informe seu nome.':!/^\S+@\S+\.\S+$/.test(em)?'Informe um e-mail válido.':pw.length<6?'A senha precisa ter pelo menos 6 caracteres.':'';
+  if(bad){err.textContent=bad;err.hidden=false;return}
+  st.user={nome:nm||em.split('@')[0],email:em};save();$('aSenha').value='';
+  toast(authMode==='novo'?'Conta criada. Bem-vindo!':'Bem-vindo de volta!');go('app');
+});
+
+/* cadastro de empresa */
+$('fEmp').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim(),err=$('eErr');
+  const sv=v('eSv').split(',').map(s=>s.trim()).filter(Boolean);
+  const bad=!v('eNome')?'Informe o nome da empresa.':!v('eSeg')?'Escolha o segmento.':!v('eCity')||!v('eUf')?'Informe cidade e UF.':!sv.length?'Informe pelo menos um serviço.':!v('cNome')||!v('cTel')?'Informe nome e telefone do contato.':!/^\S+@\S+\.\S+$/.test(v('cMail'))?'Informe um e-mail de contato válido.':'';
+  if(bad){err.textContent=bad;err.hidden=false;return}
+  err.hidden=true;
+  const c={id:Date.now()%1e9,n:v('eNome'),s:v('eSeg'),city:v('eCity'),uf:v('eUf'),p:v('ePorte'),m:90,d:v('eDesc'),sv,ct:[C(v('cNome'),v('cCargo'),v('cTel'),v('cMail'))]};
+  st.mine.unshift(c);
+  if(!st.user)st.user={nome:v('cNome'),email:v('cMail')};
+  save();$('fEmp').reset();toast('Empresa publicada no Netleads ✓');go('app');setTimeout(()=>openC(c.id),60);
+});
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('button,.ov');if(!t)return;
-  if(t.id==='ov'&&e.target===t)return closeC();
+  const t=e.target.closest('button,a,.ov');if(!t)return;
+  if(t.id==='ov'&&e.target===t)return closeOv();
+  if(t.dataset.go){closeOv();if(t.dataset.go==='entrar')setAuth(t.dataset.mode||'login');return go(t.dataset.go)}
+  if(t.dataset.auth)return setAuth(t.dataset.auth);
   if(t.matches('.card'))return openC(+t.dataset.id);
-  if(t.dataset.open)return openC(+t.dataset.open);
-  if('close' in t.dataset)return closeC();
+  if('close' in t.dataset)return closeOv();
+  if('sub' in t.dataset)return openSub();
+  if(t.id==='doSub'){st.sub=true;save();closeOv();toast('Assinatura ativa · contatos liberados ✓');return refresh()}
   if(t.dataset.tog){const id=+t.dataset.tog;st.list=inList(id)?st.list.filter(x=>x!==id):[...st.list,id];toast(inList(id)?'Adicionada à minha lista':'Removida da lista');return refresh()}
-  if(t.dataset.lib){const id=+t.dataset.lib;if(st.cred<1)return toast('Sem créditos');st.lib.push(id);st.cred--;if(!inList(id))st.list.push(id);toast('Contatos liberados ✓');return refresh()}
-  if(t.dataset.rate){const id=+t.dataset.id,v=+t.dataset.rate;if(st.rate[id]===v)delete st.rate[id];else st.rate[id]=v;return refresh()}
+  if(t.dataset.rate){const id=+t.dataset.rid,v=+t.dataset.rate;if(st.rate[id]===v)delete st.rate[id];else st.rate[id]=v;return refresh()}
   if(t.dataset.copy){navigator.clipboard?.writeText(t.dataset.copy).then(()=>toast('Contato copiado'),()=>toast('Não foi possível copiar'));return}
-  if(t.dataset.v){view=t.dataset.v;window.scrollTo(0,0);return render()}
-  if(t.matches('.nav')){const row=t.parentElement.querySelector('.row');row.scrollBy({left:(t.classList.contains('r')?1:-1)*row.clientWidth*.85,behavior:'smooth'})}
-  if(t.id==='reset'){st={list:[],lib:[],rate:{},cred:CRED0};toast('Exemplo restaurado');refresh()}
+  if(t.dataset.v){view=t.dataset.v;window.scrollTo(0,0);return renderApp()}
+  if(t.matches('.nav')){const row=t.parentElement.querySelector('.row');row.scrollBy({left:(t.classList.contains('r')?1:-1)*row.clientWidth*.85,behavior:'smooth'});return}
+  if(t.id==='out'){st.user=null;st.sub=false;save();toast('Você saiu');return go('inicio')}
+  if(t.id==='reset'){st=fresh();save();toast('Exemplo restaurado');return go('inicio')}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeC()});
-$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
-render();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+addEventListener('hashchange',route);
+route();
 }
 </script>
 </body>
